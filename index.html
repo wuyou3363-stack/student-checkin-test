@@ -18,7 +18,7 @@
           for(const line of lines.slice(2,-1)){body.append(el('div',line,/^U\d/i.test(line)?'unit':'task'));}
           const button=el('button','📋 复制打卡记录','copy'),details=el('details'),summary=el('summary','查看完整打卡文字'),area=el('textarea');area.value=s.text;area.readOnly=true;area.setAttribute('aria-label','打卡文字：'+s.name);details.append(summary,area);
           button.onclick=async()=>{try{await navigator.clipboard.writeText(s.text);button.textContent='✓ 已复制';}catch{details.open=true;area.focus();area.select();area.setSelectionRange(0,area.value.length);let copied=false;try{copied=document.execCommand('copy');}catch{}button.textContent=copied?'✓ 已复制':'已选中文字，请长按复制';}};card.append(button,details);
-        }else card.append(el('p',s.status==='review'&&s.completed>0?'任务或身份待核对，请老师核对后重新读取并发布。':statusLabels[s.status]||'暂不能复制','note'));
+        }else card.append(el('p',s.status==='review'&&s.completed>0?'请老师核对任务和姓名，用新版书签重新读取并发布。':statusLabels[s.status]||'暂不能复制','note'));
         $('cards').append(card);
       }
       if(!shown.length)$('cards').append(el('p','没有找到符合条件的学生，请核对姓名、年级或班级。','empty'));
